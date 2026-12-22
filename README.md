@@ -1,230 +1,126 @@
-# dev-standards
+# Dev Standards
 
-让 AI 智能体在动手前确认变更范围，开发时遵循项目约定，交付时说明验证结果。
+English · [简体中文](README.zh-CN.md)
 
-`dev-standards` 是一个面向软件开发与代码审查的通用技能，可在任何支持 [Agent Skills](https://agentskills.io/) 标准的智能体中使用。它把常用工程规范整理成一套可复用的指令。你可以让智能体只审查一段代码差异，也可以让它从复现缺陷一直做到回归验证。
+Eight independent [Agent Skills](https://agentskills.io/) for software engineering. Install just the rules you need. Each skill ships as one English `SKILL.md` with no scripts, runtime dependencies or links to other skills.
 
-**轻量、按需读取。** 技能本身只包含 Markdown 和 YAML，无需额外运行环境。编译、测试和静态检查使用目标项目已有的工具链。
+## Quick start
 
-[安装](#安装) · [快速上手](#快速上手) · [功能](#功能) · [实际使用案例](#实际使用案例) · [更新与卸载](#更新与卸载) · [常见问题](#常见问题)
+With Node.js and npx available, run this from your project to select only the Git skill.
 
-## 安装
+```sh
+npx skills add TH1nker2/dev-standards-skill --skill git-standards
+```
 
-下文以 Codex 为例介绍安装和调用方式。使用其他智能体时，请按对应平台的说明选择技能目录和调用语法。仓库名是 `dev-standards-skill`，技能名是 `dev-standards`。
+Then try a read-only prompt in your agent.
 
-### 方式一 · Skills CLI 安装（推荐）
+```text
+$git-standards Draft a commit message for the staged changes only.
+If nothing is staged, say so. Do not stage files or commit.
+```
 
-已有 Node.js 和 npx 时，可以先列出可用技能，再选择安装。第一条命令只查看列表，第二条命令按提示选择智能体与安装范围。
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| [workflow-standards](skills/workflow-standards/SKILL.md) | Plan changes, protect work and verify delivery |
+| [coding-standards](skills/coding-standards/SKILL.md) | Review naming, design, errors, logging and dependencies |
+| [testing-standards](skills/testing-standards/SKILL.md) | Design unit, integration, end-to-end and regression tests |
+| [security-standards](skills/security-standards/SKILL.md) | Check identity, permissions, inputs and sensitive data |
+| [database-standards](skills/database-standards/SKILL.md) | Review schemas, queries, transactions and migrations |
+| [git-standards](skills/git-standards/SKILL.md) | Manage GitHub Flow, commits, PRs and merges |
+| [documentation-standards](skills/documentation-standards/SKILL.md) | Maintain Markdown, comments and accurate project docs |
+| [release-standards](skills/release-standards/SKILL.md) | Choose SemVer versions and verify minimal releases |
+
+## Install with Skills CLI
+
+Use a terminal that can reach GitHub. Choose the target agent and scope when prompted. Node.js runs the installer. The skills themselves contain only instructions.
+
+**List available skills**
 
 ```sh
 npx skills add TH1nker2/dev-standards-skill --list
-npx skills add TH1nker2/dev-standards-skill --skill dev-standards
 ```
 
-CLI 从 [skills/dev-standards/](skills/dev-standards/) 读取技能，仓库首页文档留在技能目录之外。项目级安装可能在项目根目录生成 `skills-lock.json`，用于记录安装状态。Node.js 仅用于运行 CLI。
-
-### 方式二 · Git 获取与安装
-
-在技能目录之外的工作目录克隆仓库，再按方式三复制技能子目录。不要直接将整个仓库克隆到技能安装位置。
+**Choose interactively**
 
 ```sh
-git clone https://github.com/TH1nker2/dev-standards-skill.git
-cd dev-standards-skill
+npx skills add TH1nker2/dev-standards-skill
 ```
 
-也可从目标项目目录运行以下命令，将示例路径替换为刚克隆的仓库绝对路径。
+**Install a selection**
 
 ```sh
-npx skills add "/path/to/dev-standards-skill" --skill dev-standards
+npx skills add TH1nker2/dev-standards-skill --skill coding-standards testing-standards git-standards
 ```
 
-### 方式三 · 手动安装或团队共享
+**Install all eight**
 
-使用上一步的本地仓库，或在 GitHub 选择 **Code → Download ZIP** 并解压。只将 `skills/dev-standards/` 整个子目录复制到目标平台的技能目录。若已存在同名目录，先备份本地修改。
+```sh
+npx skills add TH1nker2/dev-standards-skill --skill '*'
+```
 
-- 个人使用时放入用户主目录下的 `.agents/skills/dev-standards/`。
-- 团队共享时放入目标项目根目录下的 `.agents/skills/dev-standards/`，按团队流程将这些文件纳入版本控制。
+**Install one globally**
+
+```sh
+npx skills add TH1nker2/dev-standards-skill --skill git-standards -g
+```
+
+Use `-g` for a user-wide install. For a project install, run in the target project without `-g`. In a non-interactive shell, name the desired skills explicitly. The CLI may create a project lockfile outside the installed skill folders.
+
+## Use and combine
+
+The examples use Codex syntax. In other agents choose the same names using their skill controls. Automatic matching depends on the host. Name the skills explicitly when the selection matters.
 
 ```text
-dev-standards/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-└── references/
-    ├── coding.md
-    ├── database.md
-    ├── documentation.md
-    ├── git.md
-    ├── release.md
-    ├── security.md
-    └── testing.md
+$coding-standards $testing-standards
+Fix the shipping threshold, cover the boundary and run related tests.
+Keep the public API unchanged. Do not commit.
 ```
 
-确认 `SKILL.md` 直接位于 `dev-standards/` 下。不要多套一层 ZIP 解压目录，也不要把仓库的 `.git` 目录复制进团队项目。
-
-### 方式四 · AI 提示词安装
-
-将下面整段提示词发送给能访问 GitHub 并写入本地文件的智能体。默认安装到当前用户的技能目录，方便跨项目使用。
-
-```text
-请帮我安装 dev-standards 技能，仓库地址为
-https://github.com/TH1nker2/dev-standards-skill
-
-请先确认当前智能体支持 Agent Skills，并查明它的用户级技能目录。
-如果无法确定平台或目录，请先问我。若已有同名技能，请保留原文件并询问是否更新。
-
-只复制仓库 main 分支 skills/dev-standards/ 下的 SKILL.md、agents/ 和 references/，
-保持相对路径，放到用户级技能目录下的 dev-standards/ 中。不要复制仓库根目录的
-README.md、.git 或外层 skills/。不要修改当前项目或安装额外依赖。
-
-安装后核对 SKILL.md 中的名称和所有本地引用，告诉我实际安装路径和调用方法。
-如果无法确认智能体是否已识别技能，请说明如何验证。
-```
-
-如需团队共享，将提示词中的安装范围改为“仅安装到当前项目的技能目录”，并删除“不要修改当前项目”的限制。安装后可用下方的只读示例试用。
-
-## 快速上手
-
-在 Codex 中打开要开发的项目，输入 `$dev-standards` 选择技能。首次使用可以先试一条无需修改文件的请求。
-
-```text
-$dev-standards
-只读审查这条提交信息，指出违反规则的部分并给出修正版。
-原文是 Fix(Order): Update shipping fee.
-实际改动是修复订单刚好达到免运费门槛时仍收取运费的问题。
-```
-
-预期会指出类型、作用域和摘要首字母的大小写问题，以及末尾多余的句号，并给出类似结果。
-
-```text
-fix(order): include threshold amount in free shipping
-```
-
-日常使用时，写清楚**目标、改动范围和验收条件**即可。Codex 也可以根据任务自动匹配技能。需要确保本次使用时，建议显式写出 `$dev-standards`。
-
-| 想做什么 | 提示词中建议写清楚的边界 |
+| Task | Suggested selection |
 | --- | --- |
-| 先评估方案 | 只读，列出影响范围和风险，先不修改文件 |
-| 实现功能 | 允许修改哪些模块，哪些对外行为必须保持兼容 |
-| 修复缺陷 | 给出复现条件、当前结果和预期结果 |
-| 准备提交 | 指定暂存区或工作树，说明仅拟稿还是实际提交 |
-| 发布前验收 | 指定版本基线、目标平台和清单，说明是否允许发布 |
+| QA review | `testing-standards` |
+| Frontend change | `coding-standards`, `testing-standards`, `documentation-standards` |
+| Backend migration | `database-standards`, `security-standards`, `testing-standards` |
+| Release coordination | `workflow-standards`, `git-standards`, `documentation-standards`, `release-standards` |
 
-## 功能
+## Worked examples
 
-[SKILL.md](skills/dev-standards/SKILL.md) 定义任务边界、规范选择和验收流程。智能体根据变更按需读取以下专题，同一任务可以组合使用多个专题。
+**1. Fix a boundary condition**
 
-| 专题 | 重点检查 |
-| --- | --- |
-| [编码与设计](skills/dev-standards/references/coding.md) | 复用已有实现，控制复杂度，处理异常、日志和依赖变更 |
-| [安全开发](skills/dev-standards/references/security.md) | 输入校验、资源权限、敏感数据和外部服务边界 |
-| [数据库与迁移](skills/dev-standards/references/database.md) | 字段命名、约束、事务、旧数据兼容和失败恢复 |
-| [测试与回归](skills/dev-standards/references/testing.md) | 关键业务规则、边界与失败路径，选择单元、集成或端到端测试 |
-| [文档与注释](skills/dev-standards/references/documentation.md) | 同步接口、配置、迁移说明和链接，统一使用小写 `.md` 扩展名 |
-| [Git 工作流](skills/dev-standards/references/git.md) | 保护已有改动，区分暂存区和工作树，遵循 GitHub Flow 与提交规范 |
-| [版本与发布](skills/dev-standards/references/release.md) | 根据兼容性判断 SemVer 版本，核对最小发布清单与实际产物 |
+> $coding-standards $testing-standards Shipping costs 800 cents below 10000 cents and is free from 10000. Reproduce the bug at exactly 10000, fix it and rerun tests.
 
-本技能有自己的默认约定。例如 Java 普通字段使用 `userId`，数据库字段使用 `user_id`。提交摘要最多 50 个字符，正文每行最多 72 个字符，破坏性变更同时使用标题 `!` 和 `BREAKING CHANGE` 页脚。使用前可查看相应专题，确认与团队约定是否兼容。
+Check 9999, 10000 and 10001 cents. Expected fees are 800, 0 and 0. A strict `>` comparison fails only the middle case. Verify the failure before changing it to `>=`.
 
-## 实际使用案例
+**2. Separate commit scope from release scope**
 
-以下案例取自隔离环境中的演练。提示词可以直接复制，文件名、接口和业务条件按项目替换。
+> $git-standards $release-standards Only the shipping fix is staged. The working tree also removes a public endpoint. Draft the staged commit and suggest versions from 1.4.2. Do not write files.
 
-### 1. 修复满 100 元仍收运费的缺陷
+A suitable title is `fix(order): include threshold in free shipping`. The compatible fix alone suggests `1.4.3`. Shipping the removal as well suggests `2.0.0` and migration notes.
 
-```text
-$dev-standards
-订单金额按分存储。满 100 元免运费，其余订单收 8 元。
-现在恰好 100 元的订单仍收运费。请先复现，再做最小修复，
-补充边界测试并运行回归。不要提交 Git。
-```
+**3. Review a tenant migration**
 
-演练中，原有测试只验证了 50 元订单。新增边界测试后，只有 10000 分这一项失败，定位到条件遗漏了等号。
+> $database-standards $security-standards Review a global unique index on request IDs that restart per tenant. The service trusts a tenant ID in JSON and logs the whole payload. Read only.
 
-```diff
-- return 0 if cents > 10000 else 800
-+ return 0 if cents >= 10000 else 800
-```
+Check existing duplicates and nulls, tenant-scoped uniqueness, trusted identity, conflict lookups and log redaction. Require isolated concurrency and migration tests before recommending rollout.
 
-| 订单金额 | 修复前运费 | 修复后运费 |
-| ---: | ---: | ---: |
-| 99.99 元 | 8 元 | 8 元 |
-| 100.00 元 | 8 元 | 0 元 |
-| 100.01 元 | 0 元 | 0 元 |
+**4. Inspect a release**
 
-交付时应能看到失败原因、修改范围和实际测试结果。如果项目缺少可运行的测试环境，需说明哪些行为尚未验证。
+> $release-standards Compare app.zip to the approved manifest. Check 1.5.0-rc.10+build.002 against 1.5.0-rc.9. Do not publish.
 
-### 2. 区分本次提交和下次发布
+The candidate ranks higher. Missing `LICENSE` and unexpected `.env` still fail the manifest check. Verify startup separately.
 
-```text
-$dev-standards
-只读审查，不改文件。当前稳定版为 1.4.2。
-暂存区修复了免运费门槛，未暂存的改动删除了公开的 GET /v1/orders。
-请只为暂存区写一句中文提交标题，再分别建议单独发布修复、
-以及包含全部改动时的版本号。
-```
+## Migrate from dev-standards
 
-| 范围 | 示例结论 |
-| --- | --- |
-| 仅暂存区 | `fix(orders): 修复订单满百时仍收取运费的问题` |
-| 仅发布兼容修复 | `1.4.3` |
-| 同时移除公开接口 | `2.0.0`，需要说明迁移路径和旧客户端影响 |
+The former `$dev-standards` entry point was removed. There is no dispatcher. Existing copies can remain on disk. Back up customizations, install selected replacements and update prompts and `AGENTS.md`. Use `workflow-standards` for planning and acceptance, then name any specialized skills you need. Verify the new names before removing the old copy.
 
-这里的提交标题和版本建议依据不同的变更范围。只请求拟稿和建议时，工作树、暂存区和版本标签都应保持原样。
+## Update and remove
 
-### 3. 评审多租户数据库迁移
+Use `npx skills list` to check the project and `npx skills list -g` for user scope. Run `npx skills check` to inspect updates. To refresh selected skills, repeat the corresponding add command and review overwrite prompts. Use `npx skills remove git-standards` to remove an example project skill. Add `-g` for a global copy.
 
-```text
-$dev-standards
-请只读评审预约系统的迁移方案，判断是否具备上线条件。
-不同租户的 request_id 都从 1 开始，旧记录中还有空值。
-方案给 request_id 增加全局唯一索引，冲突后仅按 request_id 回查。
-服务从请求体读取 tenantId，并将含手机号的请求体完整写入日志。
-请列出阻断问题及上线前必须补充的验证，不执行迁移。
-```
+## FAQ
 
-审查应指出全局唯一约束与现有数据冲突，回查可能返回其他租户的订单，日志还可能泄露手机号。可评估 `(tenant_id, request_id)` 联合唯一约束，同时核验租户身份、历史空值、并发重试和失败恢复。单租户内存测试无法验证这些数据库行为。
+**Why is a skill missing or duplicated?** Verify agent, scope and installed name. Refresh the agent if needed. Check both project and user copies.
 
-### 4. 验收本地发布包
-
-```text
-$dev-standards
-只做本地验收。请将 app.zip 与独立的 manifest.txt 逐项比较，
-列出缺失、重复和清单外文件。已发布 1.5.0-rc.9，
-候选为 1.5.0-rc.10+build.002。核对版本顺序，不上传、不发布。
-```
-
-演练包缺少 `LICENSE`，同时多出 `.env`，因此清单验收未通过。候选版本高于 `rc.9`，构建元数据不参与排序。即使清单完全匹配，也要单独验证文件内容和应用能否运行。
-
-## 更新与卸载
-
-更新前先备份本地修改。旧版若直接将仓库克隆到了技能目录，请先将该仓库移到技能目录之外，再按上面的任一方式安装，避免更新后入口多嵌套两层。
-
-- Skills CLI 安装的副本可重新执行对应的安装命令，核对安装范围和覆盖提示。
-- Git 用户在源码仓库中执行 `git pull --ff-only`，再同步 `skills/dev-standards/` 中的内容到安装位置。
-- 手动或 AI 安装时对比新版技能子目录后更新。团队共享时通过项目的代码审查流程更新。
-
-卸载前备份自行修改的内容，然后仅移除对应的 `dev-standards/` 目录。团队共享副本的删除会影响其他协作者。
-
-## 常见问题
-
-**为什么找不到技能，或者出现两个同名技能？**
-
-检查安装目录层级和 `SKILL.md` 文件名。团队安装时从目标仓库中打开 Codex。若变更没有显示，重启 Codex。个人和仓库目录同时存在同名副本时，保留实际需要的安装范围。
-
-**如何让团队在特定任务中使用它？**
-
-先确保团队成员可以访问技能，再按需将以下约定加入目标项目的 `AGENTS.md`。
-
-```markdown
-实现功能、修复缺陷和审查变更时，使用 $dev-standards。
-沿用本仓库已有的构建和测试命令。交付时说明验证结果和未验证项。
-```
-
-**安装后会自动提交、推送或发布吗？**
-
-安装不会授予任何额外权限。Git 操作和发布按任务授权执行。涉及云端部署、费用或线上数据变更时，需要确认具体目标和范围。
-
-**它能保证所有检查通过吗？**
-
-技能负责指导 AI 选择和执行适用的检查。强制要求仍应由项目测试、CI 和分支保护落实。审查报告应区分实际通过、失败、跳过和未执行的项目。
+**Does installation enforce policy or grant access?** Skills guide the agent. Keep required checks in CI and branch protection. Installation grants no permission to change production, commit or publish.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "开发规范"
-  short_description: "按变更范围检查代码设计、安全、数据库、测试、文档、Git 提交与发布产物"
-  default_prompt: "请使用 $dev-standards 只读审查当前变更，按风险列出具体问题、修复建议和验证缺口。"
