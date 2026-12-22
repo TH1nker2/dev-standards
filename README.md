@@ -12,7 +12,7 @@
 
 下文以 Codex 为例介绍安装和调用方式。使用其他智能体时，请按对应平台的说明选择技能目录和调用语法。仓库名是 `dev-standards-skill`，技能名是 `dev-standards`。
 
-### 个人使用
+### 方式一 · Git 安装
 
 已安装 Git 时，在 Windows PowerShell、macOS 或 Linux 终端中执行以下命令。同一用户的多个项目都可以使用这个技能。
 
@@ -20,7 +20,7 @@
 git clone https://github.com/TH1nker2/dev-standards-skill.git "$HOME/.agents/skills/dev-standards"
 ```
 
-### 手动安装或团队共享
+### 方式二 · 手动安装或团队共享
 
 在 GitHub 仓库页面选择 **Code → Download ZIP**，解压后，将下列三个条目复制到同一个目标目录。没有 Git 时也可以使用这种方式。
 
@@ -43,6 +43,26 @@ dev-standards/
 ```
 
 确认 `SKILL.md` 直接位于 `dev-standards/` 下。不要多套一层 ZIP 解压目录，也不要把仓库的 `.git` 目录复制进团队项目。
+
+### 方式三 · AI 提示词安装
+
+将下面整段提示词发送给能访问 GitHub 并写入本地文件的智能体。默认安装到当前用户的技能目录，方便跨项目使用。
+
+```text
+请帮我安装 dev-standards 技能，仓库地址为
+https://github.com/TH1nker2/dev-standards-skill
+
+请先确认当前智能体支持 Agent Skills，并查明它的用户级技能目录。
+如果无法确定平台或目录，请先问我。若已有同名技能，请保留原文件并询问是否更新。
+
+从仓库 main 分支获取 SKILL.md、agents/ 和 references/，保持目录结构，
+放到用户级技能目录下的 dev-standards/ 中。不要修改当前项目或安装额外依赖。
+
+安装后核对 SKILL.md 中的名称和所有本地引用，告诉我实际安装路径和调用方法。
+如果无法确认智能体是否已识别技能，请说明如何验证。
+```
+
+如需团队共享，将提示词中的安装范围改为“仅安装到当前项目的技能目录”，并删除“不要修改当前项目”的限制。安装后可用下方的只读示例试用。
 
 ## 快速上手
 
