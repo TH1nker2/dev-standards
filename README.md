@@ -1,8 +1,8 @@
 # dev-standards
 
-让 Codex 在动手前确认变更范围，开发时遵循项目约定，交付时说明验证结果。
+让 AI 智能体在动手前确认变更范围，开发时遵循项目约定，交付时说明验证结果。
 
-`dev-standards` 是一个面向软件开发与代码审查的 [Codex Skill](https://developers.openai.com/codex/skills/)。它把常用工程规范整理成一套可复用的指令。你可以让它只审查一段差异，也可以让它从复现缺陷一直做到回归验证。
+`dev-standards` 是一个面向软件开发与代码审查的通用技能，可在任何支持 [Agent Skills](https://agentskills.io/) 标准的智能体中使用。它把常用工程规范整理成一套可复用的指令。你可以让智能体只审查一段代码差异，也可以让它从复现缺陷一直做到回归验证。
 
 **轻量、按需读取。** 技能本身只包含 Markdown 和 YAML，无需额外运行环境。编译、测试和静态检查使用目标项目已有的工具链。
 
@@ -10,7 +10,7 @@
 
 ## 安装
 
-选择一种安装范围即可。仓库名是 `dev-standards-skill`，安装目录名和调用名均为 `dev-standards`。
+下文以 Codex 为例介绍安装和调用方式。使用其他智能体时，请按对应平台的说明选择技能目录和调用语法。仓库名是 `dev-standards-skill`，技能名是 `dev-standards`。
 
 ### 个人使用
 
@@ -73,7 +73,7 @@ fix(order): include threshold amount in free shipping
 
 ## 功能
 
-[SKILL.md](SKILL.md) 定义任务边界、规范选择和验收流程。Codex 根据变更按需读取以下专题，同一任务可以组合使用多个专题。
+[SKILL.md](SKILL.md) 定义任务边界、规范选择和验收流程。智能体根据变更按需读取以下专题，同一任务可以组合使用多个专题。
 
 | 专题 | 重点检查 |
 | --- | --- |
