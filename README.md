@@ -9,7 +9,7 @@ Eight independent [Agent Skills](https://agentskills.io/) for software engineeri
 With Node.js and npx available, run this from your project to select only the Git skill.
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill git-standards
+npx skills add TH1nker2/dev-standards --skill git-standards
 ```
 
 Then try a read-only prompt in your agent.
@@ -39,31 +39,31 @@ Use a terminal that can reach GitHub. Choose the target agent and scope when pro
 **List available skills**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --list
+npx skills add TH1nker2/dev-standards --list
 ```
 
 **Choose interactively**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill
+npx skills add TH1nker2/dev-standards
 ```
 
 **Install a selection**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill coding-standards testing-standards git-standards
+npx skills add TH1nker2/dev-standards --skill coding-standards testing-standards git-standards
 ```
 
 **Install all eight**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill '*'
+npx skills add TH1nker2/dev-standards --skill '*'
 ```
 
 **Install one globally**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill git-standards -g
+npx skills add TH1nker2/dev-standards --skill git-standards -g
 ```
 
 Use `-g` for a user-wide install. For a project install, run in the target project without `-g`. In a non-interactive shell, name the desired skills explicitly. The CLI may create a project lockfile outside the installed skill folders.

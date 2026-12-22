@@ -9,7 +9,7 @@
 准备好 Node.js 和 npx，在项目目录中执行以下命令，只选择 Git 规范。
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill git-standards
+npx skills add TH1nker2/dev-standards --skill git-standards
 ```
 
 安装后，在智能体中试用这条只读提示词。
@@ -39,31 +39,31 @@ $git-standards 只根据暂存区变更拟写一条提交信息。
 **列出可用技能**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --list
+npx skills add TH1nker2/dev-standards --list
 ```
 
 **交互选择**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill
+npx skills add TH1nker2/dev-standards
 ```
 
 **组合安装**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill coding-standards testing-standards git-standards
+npx skills add TH1nker2/dev-standards --skill coding-standards testing-standards git-standards
 ```
 
 **安装全部八个技能**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill '*'
+npx skills add TH1nker2/dev-standards --skill '*'
 ```
 
 **全局安装单个技能**
 
 ```sh
-npx skills add TH1nker2/dev-standards-skill --skill git-standards -g
+npx skills add TH1nker2/dev-standards --skill git-standards -g
 ```
 
 加 `-g` 安装到用户级目录。项目级安装请在目标项目中运行并省略 `-g`。非交互环境请明确指定所需技能。CLI 可能在技能目录之外生成项目锁文件。
