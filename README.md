@@ -12,17 +12,35 @@
 
 下文以 Codex 为例介绍安装和调用方式。使用其他智能体时，请按对应平台的说明选择技能目录和调用语法。仓库名是 `dev-standards-skill`，技能名是 `dev-standards`。
 
-### 方式一 · Git 安装
+### 方式一 · Skills CLI 安装（推荐）
 
-已安装 Git 时，在 Windows PowerShell、macOS 或 Linux 终端中执行以下命令。同一用户的多个项目都可以使用这个技能。
+已有 Node.js 和 npx 时，可以先列出可用技能，再选择安装。第一条命令只查看列表，第二条命令按提示选择智能体与安装范围。
 
 ```sh
-git clone https://github.com/TH1nker2/dev-standards-skill.git "$HOME/.agents/skills/dev-standards"
+npx skills add TH1nker2/dev-standards-skill --list
+npx skills add TH1nker2/dev-standards-skill --skill dev-standards
 ```
 
-### 方式二 · 手动安装或团队共享
+CLI 从 [skills/dev-standards/](skills/dev-standards/) 读取技能，仓库首页文档留在技能目录之外。项目级安装可能在项目根目录生成 `skills-lock.json`，用于记录安装状态。Node.js 仅用于运行 CLI。
 
-在 GitHub 仓库页面选择 **Code → Download ZIP**，解压后，将下列三个条目复制到同一个目标目录。没有 Git 时也可以使用这种方式。
+### 方式二 · Git 获取与安装
+
+在技能目录之外的工作目录克隆仓库，再按方式三复制技能子目录。不要直接将整个仓库克隆到技能安装位置。
+
+```sh
+git clone https://github.com/TH1nker2/dev-standards-skill.git
+cd dev-standards-skill
+```
+
+也可从目标项目目录运行以下命令，将示例路径替换为刚克隆的仓库绝对路径。
+
+```sh
+npx skills add "/path/to/dev-standards-skill" --skill dev-standards
+```
+
+### 方式三 · 手动安装或团队共享
+
+使用上一步的本地仓库，或在 GitHub 选择 **Code → Download ZIP** 并解压。只将 `skills/dev-standards/` 整个子目录复制到目标平台的技能目录。若已存在同名目录，先备份本地修改。
 
 - 个人使用时放入用户主目录下的 `.agents/skills/dev-standards/`。
 - 团队共享时放入目标项目根目录下的 `.agents/skills/dev-standards/`，按团队流程将这些文件纳入版本控制。
@@ -44,7 +62,7 @@ dev-standards/
 
 确认 `SKILL.md` 直接位于 `dev-standards/` 下。不要多套一层 ZIP 解压目录，也不要把仓库的 `.git` 目录复制进团队项目。
 
-### 方式三 · AI 提示词安装
+### 方式四 · AI 提示词安装
 
 将下面整段提示词发送给能访问 GitHub 并写入本地文件的智能体。默认安装到当前用户的技能目录，方便跨项目使用。
 
@@ -55,8 +73,9 @@ https://github.com/TH1nker2/dev-standards-skill
 请先确认当前智能体支持 Agent Skills，并查明它的用户级技能目录。
 如果无法确定平台或目录，请先问我。若已有同名技能，请保留原文件并询问是否更新。
 
-从仓库 main 分支获取 SKILL.md、agents/ 和 references/，保持目录结构，
-放到用户级技能目录下的 dev-standards/ 中。不要修改当前项目或安装额外依赖。
+只复制仓库 main 分支 skills/dev-standards/ 下的 SKILL.md、agents/ 和 references/，
+保持相对路径，放到用户级技能目录下的 dev-standards/ 中。不要复制仓库根目录的
+README.md、.git 或外层 skills/。不要修改当前项目或安装额外依赖。
 
 安装后核对 SKILL.md 中的名称和所有本地引用，告诉我实际安装路径和调用方法。
 如果无法确认智能体是否已识别技能，请说明如何验证。
@@ -93,17 +112,17 @@ fix(order): include threshold amount in free shipping
 
 ## 功能
 
-[SKILL.md](SKILL.md) 定义任务边界、规范选择和验收流程。智能体根据变更按需读取以下专题，同一任务可以组合使用多个专题。
+[SKILL.md](skills/dev-standards/SKILL.md) 定义任务边界、规范选择和验收流程。智能体根据变更按需读取以下专题，同一任务可以组合使用多个专题。
 
 | 专题 | 重点检查 |
 | --- | --- |
-| [编码与设计](references/coding.md) | 复用已有实现，控制复杂度，处理异常、日志和依赖变更 |
-| [安全开发](references/security.md) | 输入校验、资源权限、敏感数据和外部服务边界 |
-| [数据库与迁移](references/database.md) | 字段命名、约束、事务、旧数据兼容和失败恢复 |
-| [测试与回归](references/testing.md) | 关键业务规则、边界与失败路径，选择单元、集成或端到端测试 |
-| [文档与注释](references/documentation.md) | 同步接口、配置、迁移说明和链接，统一使用小写 `.md` 扩展名 |
-| [Git 工作流](references/git.md) | 保护已有改动，区分暂存区和工作树，遵循 GitHub Flow 与提交规范 |
-| [版本与发布](references/release.md) | 根据兼容性判断 SemVer 版本，核对最小发布清单与实际产物 |
+| [编码与设计](skills/dev-standards/references/coding.md) | 复用已有实现，控制复杂度，处理异常、日志和依赖变更 |
+| [安全开发](skills/dev-standards/references/security.md) | 输入校验、资源权限、敏感数据和外部服务边界 |
+| [数据库与迁移](skills/dev-standards/references/database.md) | 字段命名、约束、事务、旧数据兼容和失败恢复 |
+| [测试与回归](skills/dev-standards/references/testing.md) | 关键业务规则、边界与失败路径，选择单元、集成或端到端测试 |
+| [文档与注释](skills/dev-standards/references/documentation.md) | 同步接口、配置、迁移说明和链接，统一使用小写 `.md` 扩展名 |
+| [Git 工作流](skills/dev-standards/references/git.md) | 保护已有改动，区分暂存区和工作树，遵循 GitHub Flow 与提交规范 |
+| [版本与发布](skills/dev-standards/references/release.md) | 根据兼容性判断 SemVer 版本，核对最小发布清单与实际产物 |
 
 本技能有自己的默认约定。例如 Java 普通字段使用 `userId`，数据库字段使用 `user_id`。提交摘要最多 50 个字符，正文每行最多 72 个字符，破坏性变更同时使用标题 `!` 和 `BREAKING CHANGE` 页脚。使用前可查看相应专题，确认与团队约定是否兼容。
 
@@ -179,14 +198,11 @@ $dev-standards
 
 ## 更新与卸载
 
-通过 Git 安装的个人副本可在 PowerShell、macOS 或 Linux 终端中执行以下命令。先确认没有需要保留的本地修改。
+更新前先备份本地修改。旧版若直接将仓库克隆到了技能目录，请先将该仓库移到技能目录之外，再按上面的任一方式安装，避免更新后入口多嵌套两层。
 
-```sh
-git -C "$HOME/.agents/skills/dev-standards" status --short
-git -C "$HOME/.agents/skills/dev-standards" pull --ff-only
-```
-
-手动安装时，下载新版并对比后更新 `SKILL.md`、`agents/` 和 `references/`。团队共享时通过项目的代码审查流程更新。
+- Skills CLI 安装的副本可重新执行对应的安装命令，核对安装范围和覆盖提示。
+- Git 用户在源码仓库中执行 `git pull --ff-only`，再同步 `skills/dev-standards/` 中的内容到安装位置。
+- 手动或 AI 安装时对比新版技能子目录后更新。团队共享时通过项目的代码审查流程更新。
 
 卸载前备份自行修改的内容，然后仅移除对应的 `dev-standards/` 目录。团队共享副本的删除会影响其他协作者。
 
